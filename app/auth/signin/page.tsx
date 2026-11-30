@@ -50,7 +50,12 @@ export default function SignInPage() {
       const result = await signIn('credentials', { email, password, redirect: false })
 
       if (result?.ok && !result.error) {
-        router.push('/dashboard')
+        const callback = new URLSearchParams(window.location.search).get('callbackUrl')
+        if (callback === '/nostalgia-storytelling/index.html') {
+          window.location.assign(callback)
+        } else {
+          router.push('/dashboard')
+        }
         return
       }
 

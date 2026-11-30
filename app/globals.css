@@ -271,3 +271,50 @@ h1,h2,h3,h4,h5,h6 {
 .stat-label { color:rgba(255,255,255,0.7); font-weight:500; font-size:0.875rem; }
 .stat-yellow { color:#facc15; }
 .stat-orange { color:#f97316; }
+
+.nostalgia-link {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 18px;
+  z-index: 45;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 5px 7px;
+  border: 1px solid #ffc292;
+  border-radius: 14px;
+  color: #ffe6c7;
+  background: #392a3c;
+  box-shadow: 0 5px 16px #0005;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nostalgia-link:hover,
+.nostalgia-link:focus-visible {
+  background: #573851;
+}
+
+.nostalgia-link:focus-visible {
+  outline: 2px solid #ffc292;
+  outline-offset: 3px;
+}
+
+.nostalgia-link img {
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .nostalgia-link {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    justify-content: center;
+    width: 47px;
+    padding: 4px;
+  }
+
+  .nostalgia-link span {
+    display: none;
+  }
+}

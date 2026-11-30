@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { SessionProvider } from "./components/SessionProvider";
 import MobileBottomNav from "./components/MobileBottomNav";
 import FriendRequestInbox from "./components/FriendRequestInbox";
+import NostalgiaLink from "./components/NostalgiaLink";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,6 +32,7 @@ export default function RootLayout({
             {children}
             <FriendRequestInbox />
             <MobileBottomNav />
+            <NostalgiaLink />
           </div>
         </SessionProvider>
       </body>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-cinescope="https://cine-scope-red.vercel.app">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An archive of the childhood TV moments that taught us something about the real world.">
+  <title>Nostalgia Storytelling · CineScope</title>
+  <link rel="icon" href="./rewind.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top"><img src="./rewind.svg" alt="" width="32" height="32"> Nostalgia Storytelling</a>
+    <nav aria-label="Page navigation">
+      <a href="#archive">My archive</a>
+      <a id="cinescope-link" href="https://cine-scope-red.vercel.app">CineScope</a>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">The after-school archive</p>
+        <h1 id="hero-heading">The stories<br>we grew up on<span>.</span></h1>
+        <p>Somewhere between the opening theme and the credits, a kids’ show made the real world a little easier to understand. What scene still sticks with you?</p>
+        <form id="search" role="search">
+          <label class="sr-only" for="search-input">Find a childhood TV show</label>
+          <div class="searchbar">
+            <input id="search-input" type="search" placeholder="Try Ben 10, Tintin or Tinga Tinga Tales…" required minlength="2" maxlength="120">
+            <button type="submit" class="primary">Find a show</button>
+          </div>
+        </form>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="./rewind.svg" width="380" height="380" alt=""></div>
+    </section>
+    <section id="results" class="section" aria-labelledby="results-heading" hidden>
+      <div class="section-heading"><h2 id="results-heading" tabindex="-1">Search results</h2><button id="clear-results" class="quiet" type="button">Clear results</button></div>
+      <p id="search-status" role="status"></p>
+      <div id="result-cards" class="grid"></div>
+      <button id="manual-show" class="secondary" type="button" hidden></button>
+    </section>
+    <section class="section" aria-labelledby="picks-heading">
+      <div class="section-heading"><h2 id="picks-heading">Six shows to rewind</h2><p id="pick-reason" aria-live="polite"></p></div>
+      <div id="themes" class="chips" role="group" aria-label="Filter by theme"></div>
+      <div id="picks" class="grid"></div>
+    </section>
+    <section class="section" aria-labelledby="example-heading">
+      <div class="section-heading"><h2 id="example-heading">A scene worth keeping</h2><p>Example reflections</p></div>
+      <div id="examples" class="examples"></div>
+    </section>
+    <section id="archive" class="section archive" aria-labelledby="archive-heading">
+      <div class="section-heading"><h2 id="archive-heading">My archive</h2><a id="account-link" href="https://cine-scope-red.vercel.app/nostalgia-storytelling/index.html" hidden>Open in CineScope</a></div>
+      <p id="archive-status" role="status">Loading your archive…</p>
+      <div id="memory-cards" class="examples"></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Nostalgia Storytelling</span><a href="https://www.tvmaze.com/api">Show and episode data from TVmaze</a></footer>
+  <dialog id="composer" aria-labelledby="composer-heading">
+    <form id="memory-form">
+      <div class="section-heading"><h2 id="composer-heading">Keep this scene</h2><button class="quiet close" id="close-composer" type="button" aria-label="Close editor">×</button></div>
+      <p id="composer-show" class="eyebrow"></p>
+      <label for="episode-select" id="episode-label" hidden>Find an episode</label>
+      <select id="episode-select" hidden><option value="">Choose an episode</option></select>
+      <p id="episode-status" class="field-note" role="status"></p>
+      <label for="episode">Episode or scene <span>(optional)</span></label>
+      <input id="episode" maxlength="180" placeholder="An episode title, character or scene you remember">
+      <label for="scene">What happened on screen? <span>(optional)</span></label>
+      <textarea id="scene" rows="2" maxlength="600" placeholder="Who did what? Why did it surprise you?"></textarea>
+      <label for="reflection">What did it teach you?</label>
+      <textarea id="reflection" rows="4" minlength="3" maxlength="1400" required placeholder="Once upon a time, this show taught me… I only understood how much it mattered when…"></textarea>
+      <p id="save-status" class="field-note" role="status"></p>
+      <button id="save-memory" class="primary" type="submit">Save to my archive</button>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <form method="dialog">
+      <h2 id="delete-heading">Remove this reflection?</h2>
+      <p id="delete-title"></p>
+      <div class="actions"><button class="secondary" value="cancel">Cancel</button><button class="danger" value="remove">Remove</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
